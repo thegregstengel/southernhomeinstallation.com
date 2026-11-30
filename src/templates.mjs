@@ -83,12 +83,6 @@ ${stats.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${s.n}</dd></div>`).join('\
 </dl>
 </div></section>
 
-<section class="sec statement"><div class="wrap">
-<p class="eyebrow">Our standard</p>
-<h2>A <span class="nb">Sub-Zero</span> should sit perfectly flush. A Wolf should light on the first click. A Cove should disappear into the cabinetry.</h2>
-<p class="statement-text">That is the work, and we have done it for more than 30 years across Sub-Zero, Wolf, Cove, JennAir, and all other major appliance brands. We also install washers, dryers, range hoods, and microwaves, and we handle water lines, gas hookups, venting, and haul-away of your old appliances.</p>
-</div></section>
-
 ${shots(homeGallery, { heading: 'Signature installations', eyebrow: 'Our work', id: 'work', sizes: '(min-width: 760px) 22rem, 70vw' })}
 
 ${steps({ heading: 'How an installation works', steps: process })}

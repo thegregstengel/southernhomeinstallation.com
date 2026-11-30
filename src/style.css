@@ -133,10 +133,6 @@ h1, h2, h3 {
 .sec-text { max-width: 38rem; margin: 1.25rem 0 0; color: var(--soft); font-size: 1.05rem; }
 h3 { font-size: 1.4rem; }
 
-.statement { border-bottom: 1px solid var(--line); text-align: center; }
-.statement h2 { max-width: 56rem; margin-inline: auto; font-size: clamp(1.7rem, 3.3vw, 2.8rem); line-height: 1.28; }
-.statement-text { max-width: 42rem; margin: 2rem auto 0; color: var(--soft); font-size: 1.05rem; }
-
 /* Photo strip on the home page, grid on inner pages */
 .shot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 1.75rem); }
 .shot-grid img { aspect-ratio: 3 / 4; object-fit: cover; }
