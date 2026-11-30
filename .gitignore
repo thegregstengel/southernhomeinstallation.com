@@ -1,0 +1,8 @@
+# Build output. Run `npm run build` to create it.
+dist/
+
+# Original, full-size photos (about 50 MB). The optimized copies in
+# public/img are tracked instead.
+source-photos/
+
+node_modules/

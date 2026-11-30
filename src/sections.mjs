@@ -1,0 +1,148 @@
+// Reusable semantic page sections.
+
+import { biz, photos, cities, pages, travelNote } from './content.mjs';
+import { esc, nb, href, pic, urlPath } from './shared.mjs';
+
+export const telLink = (cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="tel:${biz.tel}">${biz.phone}</a>`;
+
+export function sectionHead({ eyebrow, title, text }) {
+  return `<header class="sec-head">
+${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
+<h2>${nb(esc(title))}</h2>
+${text ? `<p class="sec-text">${esc(text)}</p>` : ''}
+</header>`;
+}
+
+export function breadcrumb(page) {
+  const middle = page.kind === 'city' ? `<li><a href="${urlPath('/#areas')}">Service areas</a></li>` : '';
+  return `<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>
+<li><a href="${urlPath('/')}">Home</a></li>${middle}
+<li aria-current="page">${esc(page.nav)}</li>
+</ol></nav>`;
+}
+
+export function intro(page) {
+  return `<section class="sec intro"><div class="wrap intro-grid">
+<figure class="intro-img">${pic(page.intro.img, { sizes: '(min-width: 900px) 38vw, 100vw' })}</figure>
+<div class="intro-text">
+<h2>${esc(page.intro.heading)}</h2>
+${page.intro.paras.map((p) => `<p>${esc(p)}</p>`).join('\n')}
+</div>
+</div></section>`;
+}
+
+export function cards(page) {
+  const item = (c) => `<li class="card">
+<h3>${c.href ? `<a href="${href(c.href)}">${esc(c.title)} installation</a>` : esc(c.title)}</h3>
+<p>${esc(c.text)}</p>
+<ul class="ticks">${c.list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+</li>`;
+  const note = page.cards.note ? `<p class="cards-note">${esc(page.cards.note)}</p>` : '';
+  return `<section class="sec cards"><div class="wrap">
+${sectionHead({ eyebrow: page.kind === 'brand' ? 'What we install' : 'Services', title: page.cards.heading })}
+<ul class="card-grid">
+${page.cards.items.map(item).join('\n')}
+</ul>
+${note}
+</div></section>`;
+}
+
+export function notes(page) {
+  if (!page.notes) return '';
+  return `<section class="sec notes"><div class="wrap">
+${sectionHead({ eyebrow: 'Local knowledge', title: page.notes.heading })}
+<div class="note-grid">
+${page.notes.items.map((n) => `<div class="note"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></div>`).join('\n')}
+</div>
+<p class="hoods"><strong>Neighborhoods we serve in ${esc(page.city)}:</strong> ${page.neighborhoods.map(esc).join(', ')}.</p>
+</div></section>`;
+}
+
+export function steps({ heading, steps: list, eyebrow = 'Process' }) {
+  return `<section class="sec process"><div class="wrap process-grid">
+${sectionHead({ eyebrow, title: heading })}
+<ol class="steps">
+${list.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('\n')}
+</ol>
+</div></section>`;
+}
+
+export function shots(slugs, { heading = 'Recent installations', eyebrow = 'Our work', sizes = '(min-width: 900px) 25vw, 50vw', id } = {}) {
+  return `<section class="sec shots"${id ? ` id="${id}"` : ''}><div class="wrap">
+${sectionHead({ eyebrow, title: heading })}
+<ul class="shot-grid">
+${slugs
+  .map(
+    (s) =>
+      `<li><figure>${pic(s, { sizes })}<figcaption><span class="cat">${esc(photos[s].cat)}</span> ${esc(photos[s].cap)}</figcaption></figure></li>`,
+  )
+  .join('\n')}
+</ul>
+</div></section>`;
+}
+
+export function faq(items, { heading = 'Frequently asked questions', eyebrow = 'Questions' } = {}) {
+  return `<section class="sec faq"><div class="wrap faq-grid">
+${sectionHead({ eyebrow, title: heading })}
+<div class="faq-list">
+${items.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n')}
+</div>
+</div></section>`;
+}
+
+// Cross-links at the end of an inner page: where we work, plus sibling pages.
+export function related(page) {
+  const brandPages = pages.filter((p) => p.kind === 'brand' && p.slug !== page.slug);
+  const cityPages = pages.filter((p) => p.kind === 'city' && p.slug !== page.slug);
+  const links = [
+    ...brandPages.map((p) => ({ href: href(p.slug), text: `${p.brand} installation` })),
+    ...cityPages.map((p) => ({ href: href(p.slug), text: `Appliance installation in ${p.city}` })),
+  ];
+  const text = page.areasText
+    ? `<p>${esc(page.areasText)}</p>`
+    : `<p>We also install throughout the rest of Tampa Bay, including ${cities
+        .filter((c) => c.name !== page.city)
+        .slice(0, 8)
+        .map((c) => esc(c.name))
+        .join(', ')}. ${esc(travelNote)}</p>`;
+  return `<section class="sec related"><div class="wrap related-grid">
+${sectionHead({ eyebrow: 'Service areas', title: page.kind === 'brand' ? `Where we install ${page.brand}` : 'More from Southern Home Installation' })}
+<div class="related-body">
+${text}
+<ul class="related-links">
+${links.map((l) => `<li><a href="${l.href}">${esc(l.text)}</a></li>`).join('\n')}
+</ul>
+</div>
+</div></section>`;
+}
+
+// Name, address, and phone, marked up the same way on every page.
+export function nap() {
+  return `<address class="nap">
+<p><span class="nap-label">Phone</span> ${telLink()}</p>
+<p><span class="nap-label">Email</span> <a href="mailto:${biz.email}">${biz.email}</a></p>
+<p><span class="nap-label">Location</span> ${biz.city}, ${biz.region} ${biz.zip}</p>
+<p><span class="nap-label">Hours</span> ${biz.hours}</p>
+</address>`;
+}
+
+export function footerLinks() {
+  return `<ul class="foot-links">
+${pages.map((p) => `<li><a href="${href(p.slug)}">${p.kind === 'brand' ? `${p.brand} installation` : `${p.city} appliance installation`}</a></li>`).join('\n')}
+</ul>`;
+}
+
+// Every inner page uses this order. The template supplies the hero and contact.
+export function innerSections(page) {
+  return [
+    intro(page),
+    cards(page),
+    notes(page),
+    steps({ heading: page.process.heading, steps: page.process.steps }),
+    shots(page.gallery, { heading: page.galleryHeading ?? 'Recent installations' }),
+    faq(page.faq, {
+      heading: page.kind === 'brand' ? `${page.brand} installation questions` : `Questions about installation in ${page.city}`,
+    }),
+    related(page),
+  ].join('\n');
+}

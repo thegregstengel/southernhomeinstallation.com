@@ -1,0 +1,14 @@
+{
+  "name": "southernhomeinstallation.com",
+  "private": true,
+  "type": "module",
+  "description": "Static website for Southern Home Installation",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs --serve",
+    "images": "scripts/images.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
