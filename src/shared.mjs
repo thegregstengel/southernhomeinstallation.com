@@ -81,7 +81,7 @@ function structuredData(page) {
     email: biz.email,
     image: abs('/assets/img/og.jpg'),
     logo: abs('/assets/logo/apple-touch-icon.png'),
-    description: 'Factory-certified installation of Sub-Zero, Wolf, and Cove appliances, plus JennAir installation across Tampa Bay and Florida.',
+    description: 'Sub-Zero, Wolf & Cove Certified and JennAir Certified appliance installation. Experienced in the professional installation of all major appliance brands across Tampa Bay and Florida.',
     priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
@@ -105,12 +105,13 @@ function structuredData(page) {
       'Wolf range installation',
       'Cove dishwasher installation',
       'JennAir appliance installation',
+      'Major appliance installation',
     ],
   };
 
   const graph = [business];
 
-  if (page.kind === 'brand' || page.kind === 'city') {
+  if (page.kind === 'category' || page.kind === 'city') {
     const crumbs = [{ name: 'Home', path: '/' }];
     if (page.kind === 'city') crumbs.push({ name: 'Service areas', path: '/#areas' });
     crumbs.push({ name: page.nav, path: page.path });
@@ -122,7 +123,7 @@ function structuredData(page) {
     const service = {
       '@type': 'Service',
       '@id': abs(page.path + '#service'),
-      name: page.kind === 'brand' ? `${page.brand} installation` : `Appliance installation in ${page.city}`,
+      name: page.kind === 'category' ? `${page.category} installation` : `Appliance installation in ${page.city}`,
       serviceType: 'Appliance installation',
       url: abs(page.path),
       provider: { '@id': abs('/#business') },
@@ -131,7 +132,9 @@ function structuredData(page) {
           ? { '@type': 'City', name: `${page.city}, FL` }
           : statewideAreas,
     };
-    if (page.brand) service.brand = { '@type': 'Brand', name: page.brand };
+    if (page.brands?.length) {
+      service.brand = page.brands.map((name) => ({ '@type': 'Brand', name }));
+    }
     graph.push(service);
   }
 
@@ -196,11 +199,11 @@ export function contactForm({ button = 'Send request' } = {}) {
 <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
 <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="f-service">Appliance</label><select id="f-service" name="appliance">
-<option>Sub-Zero</option>
-<option>Wolf</option>
-<option>Cove</option>
-<option>JennAir</option>
-<option>Another appliance</option>
+<option>Refrigeration</option>
+<option>Cooking</option>
+<option>Cleaning (dishwasher / laundry)</option>
+<option>Multiple appliances</option>
+<option>Other</option>
 </select></div>
 <div class="field field-wide"><label for="f-message">Project details</label><textarea id="f-message" name="message" rows="4"></textarea></div>
 <button class="btn" type="submit">${esc(button)}</button>

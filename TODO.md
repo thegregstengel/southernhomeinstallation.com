@@ -20,16 +20,16 @@ launches. Check off each item as you complete it.
 - [ ] Business hours. The live site's structured data says Saturday 9 AM to
       4 PM, and the contact page says Saturday closed. This site uses Monday
       to Friday, 8 AM to 6 PM.
-- [ ] Factory certification for Sub-Zero, Wolf, Cove, and JennAir, and how each
-      manufacturer allows that claim to be worded.
+- [ ] Confirm how each manufacturer allows factory certification claims to be
+      worded for Sub-Zero, Wolf, Cove, and JennAir.
 - [ ] "Licensed and insured." Get the license number so the site can show it.
 - [ ] Gas line and electrical work. The copy says the team is licensed for
       both. Confirm that the license covers them.
 - [ ] The numbers: 30+ years and 500+ installations.
 - [x] The list of 14 cities in the service area, plus statewide Florida travel
       (mileage charge beyond 30 miles from Clearwater, including Sarasota).
-- [ ] All copy marked `DRAFT` in `src/content.mjs` (JennAir page copy and local
-      guidance on the Tampa and St. Petersburg pages).
+- [ ] All copy marked `DRAFT` in `src/content.mjs` (local guidance on the
+      Tampa and St. Petersburg pages).
 - [ ] Email address for quote requests.
 - [ ] Whether to show a street address or only "Clearwater, FL."
 
@@ -62,9 +62,9 @@ site is weeks away.
   | Old URL | New URL |
   | --- | --- |
   | `/index.php` | `/` |
-  | `/subzero-installation.php` | `/sub-zero-installation/` |
-  | `/wolf-installation.php` | `/wolf-installation/` |
-  | `/cove-installation.php` | `/cove-dishwasher-installation/` |
+  | `/subzero-installation.php` | `/refrigeration-installation/` |
+  | `/wolf-installation.php` | `/cooking-installation/` |
+  | `/cove-installation.php` | `/cleaning-installation/` |
   | `/tampa.php` | `/service-areas/tampa/` |
   | `/st-petersburg.php` | `/service-areas/st-petersburg/` |
   | `/about.php` | `/` or a new About page |

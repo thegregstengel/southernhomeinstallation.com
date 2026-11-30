@@ -39,7 +39,7 @@ export function cards(page) {
 </li>`;
   const note = page.cards.note ? `<p class="cards-note">${esc(page.cards.note)}</p>` : '';
   return `<section class="sec cards"><div class="wrap">
-${sectionHead({ eyebrow: page.kind === 'brand' ? 'What we install' : 'Services', title: page.cards.heading })}
+${sectionHead({ eyebrow: page.kind === 'category' ? 'What we install' : 'Services', title: page.cards.heading })}
 <ul class="card-grid">
 ${page.cards.items.map(item).join('\n')}
 </ul>
@@ -92,10 +92,10 @@ ${items.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></d
 
 // Cross-links at the end of an inner page: where we work, plus sibling pages.
 export function related(page) {
-  const brandPages = pages.filter((p) => p.kind === 'brand' && p.slug !== page.slug);
+  const categoryPages = pages.filter((p) => p.kind === 'category' && p.slug !== page.slug);
   const cityPages = pages.filter((p) => p.kind === 'city' && p.slug !== page.slug);
   const links = [
-    ...brandPages.map((p) => ({ href: href(p.slug), text: `${p.brand} installation` })),
+    ...categoryPages.map((p) => ({ href: href(p.slug), text: `${p.category} installation` })),
     ...cityPages.map((p) => ({ href: href(p.slug), text: `Appliance installation in ${p.city}` })),
   ];
   const text = page.areasText
@@ -106,7 +106,7 @@ export function related(page) {
         .map((c) => esc(c.name))
         .join(', ')}. ${esc(travelNote)}</p>`;
   return `<section class="sec related"><div class="wrap related-grid">
-${sectionHead({ eyebrow: 'Service areas', title: page.kind === 'brand' ? `Where we install ${page.brand}` : 'More from Southern Home Installation' })}
+${sectionHead({ eyebrow: 'Service areas', title: page.kind === 'category' ? `Where we install ${page.category.toLowerCase()} appliances` : 'More from Southern Home Installation' })}
 <div class="related-body">
 ${text}
 <ul class="related-links">
@@ -128,7 +128,7 @@ export function nap() {
 
 export function footerLinks() {
   return `<ul class="foot-links">
-${pages.map((p) => `<li><a href="${href(p.slug)}">${p.kind === 'brand' ? `${p.brand} installation` : `${p.city} appliance installation`}</a></li>`).join('\n')}
+${pages.map((p) => `<li><a href="${href(p.slug)}">${p.kind === 'category' ? `${p.category} installation` : `${p.city} appliance installation`}</a></li>`).join('\n')}
 </ul>`;
 }
 
@@ -141,7 +141,7 @@ export function innerSections(page) {
     steps({ heading: page.process.heading, steps: page.process.steps }),
     shots(page.gallery, { heading: page.galleryHeading ?? 'Recent installations' }),
     faq(page.faq, {
-      heading: page.kind === 'brand' ? `${page.brand} installation questions` : `Questions about installation in ${page.city}`,
+      heading: page.kind === 'category' ? `${page.category} installation questions` : `Questions about installation in ${page.city}`,
     }),
     related(page),
   ].join('\n');
