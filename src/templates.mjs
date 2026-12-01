@@ -121,19 +121,19 @@ export function renderInner(page) {
 ${header()}
 <main id="main">
 <section class="hero hero-inner">
-<div class="hero-copy">
 ${breadcrumb(page)}
-<div class="wrap">
+<div class="wrap hero-inner-grid">
+<div class="hero-copy">
 <p class="eyebrow">${esc(page.eyebrow)}</p>
 <h1>${nb(esc(page.h1))}</h1>
 <p class="lede">${esc(page.lede)}</p>
 <p class="actions"><a class="btn" href="#contact">Request a quote</a> <a class="btn btn-ghost" href="tel:${biz.tel}">Call ${biz.phone}</a></p>
 </div>
-</div>
 <figure class="hero-fig">
 ${pic(page.hero, { sizes: INNER_SIZES, load: 'high' })}
-<figcaption>${esc(photos[page.hero].cap)}</figcaption>
+<figcaption><span class="cat">${esc(photos[page.hero].cat)}</span> ${esc(photos[page.hero].cap)}</figcaption>
 </figure>
+</div>
 </section>
 ${innerSections(page)}
 ${contact()}

@@ -1,8 +1,14 @@
 // Shared HTML helpers: escaping, responsive images, inline logos, document
 // head with SEO metadata, and JSON-LD structured data.
 
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { biz, photos, cities, pages } from './content.mjs';
+
+const CSS_VERSION = createHash('sha256')
+  .update(readFileSync(new URL('./style.css', import.meta.url)))
+  .digest('hex')
+  .slice(0, 8);
 
 // Set NOINDEX=1 for staging builds that should stay out of search results.
 export const NOINDEX = process.env.NOINDEX === '1';
@@ -20,8 +26,11 @@ const pagePaths = Object.fromEntries(pages.map((p) => [p.slug, p.path]));
 export const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Keeps "Sub-Zero" on one line in headings. Use on text that is already escaped.
-export const nb = (html) => html.replaceAll('Sub-Zero', '<span class="nb">Sub-Zero</span>');
+// Keeps "Sub-Zero" and "St. Petersburg" on one line in headings. Use on text that is already escaped.
+export const nb = (html) =>
+  html
+    .replaceAll('Sub-Zero', '<span class="nb">Sub-Zero</span>')
+    .replaceAll('St. Petersburg', '<span class="nb">St. Petersburg</span>');
 
 export function href(slug) {
   if (slug === 'index') return urlPath('/');
@@ -177,7 +186,7 @@ export function head({ page, heroSizes, noindex = NOINDEX }) {
     page.hero && heroSizes
       ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(page.hero)}" imagesizes="${heroSizes}" fetchpriority="high">`
       : '',
-    `<link rel="stylesheet" href="${urlPath('/style.css')}">`,
+    `<link rel="stylesheet" href="${urlPath('/style.css')}?v=${CSS_VERSION}">`,
     `<script type="application/ld+json">${structuredData(page)}</script>`,
   ].filter(Boolean);
 

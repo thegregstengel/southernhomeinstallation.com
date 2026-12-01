@@ -218,8 +218,8 @@ export const pages = [
     nav: 'Refrigeration',
     title: 'Refrigeration Installation (Sub-Zero, JennAir & All Brands) | Southern Home Installation',
     description: 'Certified Sub-Zero and JennAir refrigeration installation, plus all major refrigerator, column, and wine storage brands across Tampa Bay and Florida. Request a quote.',
-    eyebrow: 'Refrigeration',
-    h1: 'Luxury refrigeration installation in Tampa Bay and Florida',
+    eyebrow: 'Refrigeration · Tampa Bay & Florida',
+    h1: 'Luxury refrigeration installation',
     lede: 'Built-in refrigerators, column freezers, wine storage, and undercounter units for Sub-Zero, JennAir, and all major brands, aligned precisely with your cabinetry.',
     hero: 'refrigeration-oak-wine',
     intro: {
@@ -228,7 +228,6 @@ export const pages = [
         'A built-in refrigerator or wine column is a centerpiece of your kitchen. Installed well, it sits perfectly flush, the panels line up with the cabinetry around it, and it runs quietly for decades.',
         'Our technicians are Sub-Zero and JennAir certified and have more than 30 years of experience installing all major refrigeration brands. Every installation meets manufacturer specifications, which protects your warranty.',
       ],
-      img: 'refrigeration-black-panels',
     },
     cards: {
       heading: 'Refrigeration we install',
@@ -270,8 +269,8 @@ export const pages = [
     nav: 'Cooking',
     title: 'Cooking Appliance Installation (Wolf, JennAir & All Brands) | Southern Home Installation',
     description: 'Certified Wolf and JennAir range, cooktop, wall oven, and hood installation, plus all major cooking brands across Tampa Bay and Florida. Request a quote.',
-    eyebrow: 'Cooking',
-    h1: 'Range, oven, and hood installation in Tampa Bay and Florida',
+    eyebrow: 'Cooking · Tampa Bay & Florida',
+    h1: 'Range, oven, and hood installation',
     lede: 'Professional ranges, rangetops, cooktops, wall ovens, and ventilation hoods for Wolf, JennAir, and all major brands, connected and tested for safety.',
     hero: 'wolf-range-herringbone',
     intro: {
@@ -280,7 +279,6 @@ export const pages = [
         'Cooking appliances need a precise installation to perform well and operate safely. Gas pressure, electrical service, clearances, and ventilation all have to be right.',
         'Our technicians are Wolf and JennAir certified and bring more than 30 years of experience across all major cooking brands. We handle gas, electric, and ventilation hookups, level every unit, and test every burner and oven before we leave.',
       ],
-      img: 'wolf-range-walnut',
     },
     cards: {
       heading: 'Cooking appliances we install',
@@ -325,8 +323,8 @@ export const pages = [
     nav: 'Cleaning',
     title: 'Dishwasher & Laundry Installation (Cove, JennAir & All Brands) | Southern Home Installation',
     description: 'Certified Cove and JennAir dishwasher installation, plus all major dishwashers, washers, and dryers across Tampa Bay and Florida. Request a quote.',
-    eyebrow: 'Cleaning',
-    h1: 'Dishwasher and laundry installation in Tampa Bay and Florida',
+    eyebrow: 'Cleaning · Tampa Bay & Florida',
+    h1: 'Dishwasher and laundry installation',
     lede: 'Fully integrated and panel-ready dishwashers, plus washers and dryers for Cove, JennAir, and all major brands, plumbed, leveled, and leak tested.',
     hero: 'dishwasher-carved-panel',
     intro: {
@@ -335,7 +333,6 @@ export const pages = [
         'Integrated dishwashers are designed to blend seamlessly into the kitchen. That only works when the panel is mounted square, the door clears the adjacent cabinets, and the unit sits perfectly level.',
         'Our technicians are Cove and JennAir certified and experienced across all major dishwasher, washer, and dryer brands. We mount custom panels, make leak-free water, drain, and vent connections, and test every connection before we leave.',
       ],
-      img: 'dishwasher-sage-panel',
     },
     cards: {
       heading: 'Cleaning appliances we install',
@@ -356,7 +353,7 @@ export const pages = [
       ],
     },
     galleryHeading: 'More kitchen installations',
-    gallery: ['refrigeration-oak-wine', 'refrigeration-white-panels', 'wolf-range-white', 'refrigeration-driftwood'],
+    gallery: ['dishwasher-sage-panel', 'refrigeration-oak-wine', 'wolf-range-white', 'refrigeration-driftwood'],
     faq: [
       { q: 'Which dishwasher and laundry brands do you install?', a: 'We are certified for Cove and JennAir and experienced in the professional installation of all major dishwasher, washer, and dryer brands.' },
       { q: 'How long does a dishwasher installation take?', a: 'Most dishwasher installations take one to two hours. Panel-ready models with custom panels can take longer.' },
@@ -373,10 +370,10 @@ export const pages = [
     nav: 'Tampa',
     title: 'Luxury Appliance Installation in Tampa, FL | Southern Home Installation',
     description: 'Sub-Zero, Wolf, Cove & JennAir certified installers serving Tampa, from Hyde Park and South Tampa to Davis Islands. All major brands installed. Free local quotes.',
-    eyebrow: 'Service area',
-    h1: 'Appliance installation in Tampa, Florida',
+    eyebrow: 'Service area · Tampa, FL',
+    h1: 'Appliance installation in Tampa',
     lede: 'Sub-Zero, Wolf, Cove, and JennAir certified installation, plus all major appliance brands for homes across Tampa, from Hyde Park and South Tampa to Davis Islands and Westshore.',
-    hero: 'wolf-range-navy',
+    hero: 'wolf-range-estate',
     intro: {
       heading: 'Your Tampa installers for luxury appliances',
       paras: [
@@ -384,7 +381,6 @@ export const pages = [
         // DRAFT: confirm these project types with the owner.
         'Whether you are renovating a bungalow in Hyde Park, finishing a new build on Davis Islands, or updating a high-rise kitchen in Channelside, we plan the installation around your home and your schedule.',
       ],
-      img: 'refrigeration-stainless-wine',
     },
     cards: {
       heading: 'What we install in Tampa',
@@ -392,7 +388,7 @@ export const pages = [
         { title: 'Refrigeration', href: 'refrigeration-installation', text: 'Sub-Zero, JennAir, and all major built-in refrigerators, columns, and wine storage.', list: ['Built-in refrigerators', 'Column refrigerators and freezers', 'Wine storage', 'Undercounter units'] },
         { title: 'Cooking', href: 'cooking-installation', text: 'Wolf, JennAir, and all major ranges, cooktops, wall ovens, and hoods.', list: ['Professional ranges', 'Gas and induction cooktops', 'Wall ovens and microwaves', 'Ventilation hoods'] },
         { title: 'Cleaning', href: 'cleaning-installation', text: 'Cove, JennAir, and all major dishwashers, washers, and dryers.', list: ['Fully integrated dishwashers', 'Panel-ready dishwashers', 'Washers and dryers', 'Custom panel installation'] },
-        { title: 'Additional services', text: 'Everything else that a clean installation can require.', list: ['Appliance removal and haul-away', 'Water line installation', 'Gas line hookup', 'Venting and electrical upgrades'] },
+        { title: 'Additional services', href: '#contact', text: 'Everything else that a clean installation can require.', list: ['Appliance removal and haul-away', 'Water line installation', 'Gas line hookup', 'Venting and electrical upgrades'] },
       ],
     },
     // DRAFT: local guidance written for this site. Confirm with the owner.
@@ -405,8 +401,7 @@ export const pages = [
       ],
     },
     neighborhoods: ['South Tampa', 'Hyde Park', 'Palma Ceia', 'Beach Park', 'Davis Islands', 'Harbour Island', 'Bayshore', 'Channelside', 'Downtown Tampa', 'Westshore'],
-    process: { heading: 'How an installation works', steps: process },
-    gallery: ['wolf-range-walnut', 'refrigeration-bronze', 'wall-ovens-white', 'refrigeration-navy'],
+    gallery: ['refrigeration-stainless-wine', 'wolf-range-walnut', 'refrigeration-bronze', 'wall-ovens-white'],
     faq: [
       { q: 'Which Tampa neighborhoods do you serve?', a: 'We serve all of Tampa, including South Tampa, Hyde Park, Palma Ceia, Beach Park, Davis Islands, Harbour Island, Channelside, Downtown Tampa, and Westshore.' },
       { q: 'How do I schedule an installation in Tampa?', a: `Call ${biz.phone} or send us a request. We confirm the details of your appliances and your home, then schedule a time that works for you. We are open ${biz.hours}.` },
@@ -421,8 +416,8 @@ export const pages = [
     nav: 'St. Petersburg',
     title: 'Luxury Appliance Installation in St. Petersburg, FL | Southern Home Installation',
     description: 'Sub-Zero, Wolf, Cove & JennAir certified installers serving St. Petersburg, from Old Northeast and Snell Isle to St. Pete Beach. All major brands installed. Free local quotes.',
-    eyebrow: 'Service area',
-    h1: 'Appliance installation in St. Petersburg, Florida',
+    eyebrow: 'Service area · St. Petersburg, FL',
+    h1: 'Appliance installation in St. Petersburg',
     lede: 'Sub-Zero, Wolf, Cove, and JennAir certified installation, plus all major appliance brands for homes across St. Petersburg, from Historic Old Northeast and Snell Isle to the Gulf beaches.',
     hero: 'refrigeration-white-wine',
     intro: {
@@ -432,7 +427,6 @@ export const pages = [
         // DRAFT: confirm these project types with the owner.
         'From historic homes near Coffee Pot Bayou to waterfront kitchens on Snell Isle and condos downtown, we make sure every installation meets the manufacturer\u2019s specifications and local building codes.',
       ],
-      img: 'refrigeration-driftwood',
     },
     cards: {
       heading: 'What we install in St. Petersburg',
@@ -440,7 +434,7 @@ export const pages = [
         { title: 'Refrigeration', href: 'refrigeration-installation', text: 'Sub-Zero, JennAir, and all major built-in refrigerators, columns, and wine storage.', list: ['Built-in refrigerators', 'Column refrigerators and freezers', 'Wine storage', 'Undercounter units'] },
         { title: 'Cooking', href: 'cooking-installation', text: 'Wolf, JennAir, and all major ranges, cooktops, wall ovens, and hoods.', list: ['Professional ranges', 'Gas and induction cooktops', 'Wall ovens and microwaves', 'Ventilation hoods'] },
         { title: 'Cleaning', href: 'cleaning-installation', text: 'Cove, JennAir, and all major dishwashers, washers, and dryers.', list: ['Fully integrated dishwashers', 'Panel-ready dishwashers', 'Washers and dryers', 'Custom panel installation'] },
-        { title: 'Additional services', text: 'Everything else that a clean installation can require.', list: ['Appliance removal and haul-away', 'Water line installation', 'Gas line hookup', 'Venting and electrical upgrades'] },
+        { title: 'Additional services', href: '#contact', text: 'Everything else that a clean installation can require.', list: ['Appliance removal and haul-away', 'Water line installation', 'Gas line hookup', 'Venting and electrical upgrades'] },
       ],
     },
     // DRAFT: local guidance written for this site. Confirm with the owner.
@@ -453,8 +447,7 @@ export const pages = [
       ],
     },
     neighborhoods: ['Historic Old Northeast', 'Snell Isle', 'Shore Acres', 'Downtown St. Pete', 'Historic Kenwood', 'Disston Heights', 'Tierra Verde', 'Pass-a-Grille', 'St. Pete Beach'],
-    process: { heading: 'How an installation works', steps: process },
-    gallery: ['refrigeration-white-panels', 'wolf-range-white', 'wine-column-black', 'dishwasher-carved-panel'],
+    gallery: ['refrigeration-driftwood', 'wolf-range-white', 'wine-column-black', 'dishwasher-carved-panel'],
     faq: [
       { q: 'Which St. Petersburg neighborhoods do you serve?', a: 'We serve all of St. Petersburg, including Historic Old Northeast, Snell Isle, Shore Acres, Downtown St. Pete, Historic Kenwood, Disston Heights, Tierra Verde, Pass-a-Grille, and St. Pete Beach.' },
       { q: 'How do I schedule an installation in St. Petersburg?', a: `Call ${biz.phone} or send us a request. We confirm the details of your appliances and your home, then schedule a time that works for you. We are open ${biz.hours}.` },

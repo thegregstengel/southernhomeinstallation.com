@@ -135,6 +135,7 @@ h3 { font-size: 1.4rem; }
 
 /* Photo strip on the home page, grid on inner pages */
 .shot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 1.75rem); }
+.shot-grid-3 { grid-template-columns: repeat(3, 1fr); }
 .shot-grid img { aspect-ratio: 3 / 4; object-fit: cover; }
 .page-home .shot-grid {
   display: flex;
@@ -152,7 +153,6 @@ figcaption { margin-top: 0.85rem; color: var(--soft); font-size: 0.85rem; }
 
 /* Process */
 .process { background: var(--panel); }
-.cards + .process { border-top: 1px solid var(--line); }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.5rem, 2.5vw, 2.5rem); counter-reset: step; }
 .steps li { padding-top: 1.5rem; border-top: 1px solid var(--brass); }
 .steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; margin-bottom: 1.25rem; color: var(--brass); font: 400 2.4rem/1 var(--serif); }
@@ -239,38 +239,41 @@ figcaption { margin-top: 0.85rem; color: var(--soft); font-size: 0.85rem; }
 .foot-copy a:hover { color: var(--brass); }
 
 /* Inner pages */
-.hero-inner { display: grid; grid-template-columns: 1fr 1fr; min-height: min(44rem, 82vh); border-bottom: 1px solid var(--line); }
-.hero-copy { display: flex; flex-direction: column; padding: 0 0 clamp(3rem, 6vw, 5rem) max(0px, calc((100vw - 80rem) / 2)); }
-.hero-copy > .wrap { width: 100%; max-width: none; margin: auto 0; padding-top: 2.5rem; }
-.hero-inner h1 { margin: 0; font-size: clamp(2.3rem, 4.4vw, 4rem); }
-.hero-inner .lede { margin-inline: 0; }
-.hero-inner .actions { justify-content: flex-start; }
-.hero-fig { position: relative; min-height: 24rem; }
-.hero-fig img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
-.hero-fig figcaption { position: absolute; right: 0; bottom: 0; margin: 0; padding: 0.5rem 0.9rem; background: rgb(13 13 12 / 0.75); color: var(--text); font-size: 0.75rem; letter-spacing: 0.06em; }
-.crumbs { width: 100%; max-width: none; margin: 0; }
-.crumbs ol { display: flex; flex-wrap: wrap; gap: 0.6rem; padding-top: 1.5rem; color: var(--soft); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.hero-inner { border-bottom: 1px solid var(--line); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 0.6rem; padding-top: 1.75rem; color: var(--soft); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
 .crumbs li + li::before { content: "/"; margin-right: 0.6rem; opacity: 0.5; }
 .crumbs a { text-decoration: none; }
 .crumbs a:hover { color: var(--brass); }
-.intro-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); }
-.intro-img img { aspect-ratio: 4 / 5; object-fit: cover; }
-.intro-text h2 { margin-bottom: 1.75rem; font-size: clamp(2rem, 3.6vw, 3rem); }
-.intro-text p { max-width: 36rem; color: var(--soft); font-size: 1.08rem; }
-.cards { background: var(--panel); }
-.card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-.card { padding: clamp(1.5rem, 2.5vw, 2.25rem); background: var(--panel); }
-.card h3 a { text-decoration-color: var(--brass); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
-.card h3 a:hover { color: var(--brass); }
-.card > p { margin: 0.8rem 0 1.25rem; color: var(--soft); font-size: 0.95rem; }
+.hero-inner-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: center; gap: clamp(2.25rem, 5vw, 5rem); padding-block: clamp(2rem, 4vw, 3.25rem) clamp(3.5rem, 6vw, 5.25rem); }
+.hero-inner h1 { margin: 0; font-size: clamp(2.4rem, 4.4vw, 4.1rem); line-height: 1.06; }
+.hero-inner .lede { max-width: 34rem; margin: 1.75rem 0 2.25rem; }
+.hero-inner .actions { justify-content: flex-start; }
+.hero-fig img { aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
+.intro { background: var(--panel); }
+.intro-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: start; gap: clamp(2rem, 6vw, 6rem); }
+.intro-head h2 { font-size: clamp(1.9rem, 3.3vw, 2.85rem); }
+.intro-text p { max-width: 38rem; color: var(--soft); font-size: 1.06rem; line-height: 1.8; }
+.intro-text p:last-child { margin-bottom: 0; }
+.card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.card { display: flex; flex-direction: column; padding: clamp(1.75rem, 3vw, 2.75rem); background: var(--bg); }
+.card h3 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); }
+.card > p { max-width: 34rem; margin: 0.85rem 0 1.5rem; color: var(--soft); font-size: 0.96rem; }
 .cards-note { max-width: 48rem; margin: 2.25rem 0 0; color: var(--soft); font-size: 0.98rem; }
-.ticks li { position: relative; padding: 0.45rem 0 0.45rem 1.25rem; font-size: 0.93rem; }
-.ticks li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 0.5rem; height: 1px; background: var(--brass); }
+.ticks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem 1.75rem; margin-bottom: 0.25rem; }
+.ticks li { position: relative; padding-left: 1.15rem; font-size: 0.93rem; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 0.5rem; height: 1px; background: var(--brass); }
+.card-go { align-self: flex-start; margin-top: auto; padding: 1.5rem 0 0.35rem; border-bottom: 1px solid var(--brass); color: var(--text); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.18em; text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+.card-go::after { content: "\2192"; display: inline-block; margin-left: 0.6em; color: var(--brass); transition: transform 0.2s; }
+.card-go:hover { color: var(--brass); }
+.card-go:hover::after { transform: translateX(0.3em); }
+.notes { background: var(--panel); }
 .note-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
 .note { padding-top: 1.5rem; border-top: 1px solid var(--brass); }
-.note p { margin: 0.8rem 0 0; color: var(--soft); }
-.hoods { margin: 3.5rem 0 0; color: var(--soft); }
-.hoods strong { color: var(--text); font-weight: 500; }
+.note p { margin: 0.8rem 0 0; color: var(--soft); font-size: 0.96rem; }
+.hoods-band { margin-top: clamp(3rem, 5vw, 4.5rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+.hoods-band .eyebrow { margin-bottom: 1.1rem; }
+.hood-flow { display: flex; flex-wrap: wrap; color: var(--text); font: 400 clamp(1.1rem, 1.8vw, 1.45rem)/1.6 var(--serif); }
+.hood-flow li:not(:last-child)::after { content: "\00b7"; margin-inline: 0.55em; color: var(--brass); }
 .faq-grid, .related-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 6vw, 6rem); }
 .faq-grid .sec-head, .related-grid .sec-head { margin-bottom: 0; }
 .faq { background: var(--panel); }
@@ -305,7 +308,7 @@ details p { max-width: 40rem; margin: 0; padding-bottom: 1.5rem; color: var(--so
 /* Bodoni's display cut has hairlines too fine for screens. A lower optical
    size keeps hyphens and thin strokes legible. This rule comes after every
    font shorthand, because the shorthand resets these properties. */
-h1, h2, h3, summary, .panel-name, .stats dd, .steps li::before, .city-flow, .related-links a, .review-card cite {
+h1, h2, h3, summary, .panel-name, .stats dd, .steps li::before, .city-flow, .hood-flow, .related-links a, .review-card cite {
   font-optical-sizing: none;
   font-variation-settings: "opsz" 22;
 }
@@ -313,7 +316,8 @@ h1, h2, h3, summary, .panel-name, .stats dd, .steps li::before, .city-flow, .rel
 /* Tablet */
 @media (max-width: 62rem) {
   .nav { gap: 1.5rem; }
-  .trust-grid, .card-grid, .steps { grid-template-columns: repeat(2, 1fr); }
+  .trust-grid, .steps { grid-template-columns: repeat(2, 1fr); }
+  .ticks { grid-template-columns: 1fr; }
   .review-grid { grid-template-columns: 1fr; }
   .review-grid li, .review-grid li:nth-child(-n + 2) { grid-column: auto; }
   .reviews-meta { align-items: flex-start; }
@@ -335,11 +339,8 @@ h1, h2, h3, summary, .panel-name, .stats dd, .steps li::before, .city-flow, .rel
   .steps { grid-template-columns: 1fr; row-gap: 0; }
   .steps li { position: relative; padding: 1.5rem 0 1.5rem 4.25rem; border-top-color: var(--line); }
   .steps li::before { position: absolute; left: 0; top: 1.35rem; margin: 0; font-size: 2rem; }
-  .hero-inner, .intro-grid, .contact-grid, .note-grid { grid-template-columns: 1fr; }
-  .hero-inner { min-height: 0; }
-  .hero-fig { min-height: 0; }
-  .hero-fig img { position: static; aspect-ratio: 4 / 5; }
-  .shot-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-inner-grid, .intro-grid, .card-grid, .contact-grid, .note-grid { grid-template-columns: 1fr; }
+  .shot-grid, .shot-grid-3 { grid-template-columns: repeat(2, 1fr); }
   .nap p { grid-template-columns: 1fr; gap: 0.15rem; }
 }
 @media (max-width: 34rem) {

@@ -23,19 +23,27 @@ export function breadcrumb(page) {
 
 export function intro(page) {
   return `<section class="sec intro"><div class="wrap intro-grid">
-<figure class="intro-img">${pic(page.intro.img, { sizes: '(min-width: 900px) 38vw, 100vw' })}</figure>
+<div class="intro-head">
+<p class="eyebrow">${page.kind === 'city' ? 'Local expertise' : 'Our approach'}</p>
+<h2>${nb(esc(page.intro.heading))}</h2>
+</div>
 <div class="intro-text">
-<h2>${esc(page.intro.heading)}</h2>
 ${page.intro.paras.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 </div>
 </div></section>`;
 }
 
 export function cards(page) {
+  const cardLink = (c) => {
+    if (!c.href) return '';
+    if (c.href.startsWith('#')) return `<a class="card-go" href="${c.href}">Request a quote</a>`;
+    return `<a class="card-go" href="${href(c.href)}">Explore ${esc(c.title.toLowerCase())}</a>`;
+  };
   const item = (c) => `<li class="card">
-<h3>${c.href ? `<a href="${href(c.href)}">${esc(c.title)} installation</a>` : esc(c.title)}</h3>
+<h3>${esc(c.title)}</h3>
 <p>${esc(c.text)}</p>
 <ul class="ticks">${c.list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+${cardLink(c)}
 </li>`;
   const note = page.cards.note ? `<p class="cards-note">${esc(page.cards.note)}</p>` : '';
   return `<section class="sec cards"><div class="wrap">
@@ -54,7 +62,12 @@ ${sectionHead({ eyebrow: 'Local knowledge', title: page.notes.heading })}
 <div class="note-grid">
 ${page.notes.items.map((n) => `<div class="note"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></div>`).join('\n')}
 </div>
-<p class="hoods"><strong>Neighborhoods we serve in ${esc(page.city)}:</strong> ${page.neighborhoods.map(esc).join(', ')}.</p>
+<div class="hoods-band">
+<p class="eyebrow">Neighborhoods we serve in ${nb(esc(page.city))}</p>
+<ul class="hood-flow">
+${page.neighborhoods.map((n) => `<li>${esc(n)}</li>`).join('\n')}
+</ul>
+</div>
 </div></section>`;
 }
 
@@ -68,9 +81,10 @@ ${list.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join
 }
 
 export function shots(slugs, { heading = 'Recent installations', eyebrow = 'Our work', sizes = '(min-width: 900px) 25vw, 50vw', id } = {}) {
+  const gridCls = !id && (slugs.length === 3 || slugs.length === 6) ? 'shot-grid shot-grid-3' : 'shot-grid';
   return `<section class="sec shots"${id ? ` id="${id}"` : ''}><div class="wrap">
 ${sectionHead({ eyebrow, title: heading })}
-<ul class="shot-grid">
+<ul class="${gridCls}">
 ${slugs
   .map(
     (s) =>
@@ -165,11 +179,13 @@ export function innerSections(page) {
     intro(page),
     cards(page),
     notes(page),
-    steps({ heading: page.process.heading, steps: page.process.steps }),
+    page.process ? steps({ heading: page.process.heading, steps: page.process.steps }) : '',
     shots(page.gallery, { heading: page.galleryHeading ?? 'Recent installations' }),
     faq(page.faq, {
       heading: page.kind === 'category' ? `${page.category} installation questions` : `Questions about installation in ${page.city}`,
     }),
     related(page),
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
