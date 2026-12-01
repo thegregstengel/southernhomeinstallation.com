@@ -191,10 +191,8 @@ figcaption { margin-top: 0.85rem; color: var(--soft); font-size: 0.85rem; }
 .areas { background: var(--panel); text-align: center; }
 .areas .sec-head { margin-inline: auto; }
 .areas .sec-text { margin-inline: auto; }
-.city-flow { display: flex; flex-wrap: wrap; justify-content: center; max-width: 62rem; margin-inline: auto; color: var(--soft); font: 400 clamp(1.35rem, 2.5vw, 2.1rem)/1.5 var(--serif); }
+.city-flow { display: flex; flex-wrap: wrap; justify-content: center; max-width: 62rem; margin-inline: auto; color: var(--text); font: 400 clamp(1.35rem, 2.5vw, 2.1rem)/1.5 var(--serif); }
 .city-flow li:not(:last-child)::after { content: "\00b7"; margin-inline: 0.55em; color: var(--brass); }
-.city-flow a { color: var(--text); text-decoration-color: var(--brass); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
-.city-flow a:hover { color: var(--brass); }
 .areas-note { max-width: 44rem; margin: 2.5rem auto 0; padding-top: 2rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.98rem; }
 
 /* Contact */

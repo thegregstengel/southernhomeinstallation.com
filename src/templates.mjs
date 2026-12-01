@@ -105,7 +105,7 @@ ${sectionHead({
   text: 'We are based in Clearwater and serve Pinellas and Hillsborough counties, and we travel statewide.',
 })}
 <ul class="city-flow">
-${cities.map((c) => `<li>${c.slug ? `<a href="${href(c.slug)}">${esc(c.name)}</a>` : esc(c.name)}</li>`).join('\n')}
+${cities.map((c) => `<li>${esc(c.name)}</li>`).join('\n')}
 </ul>
 <p class="areas-note">${esc(travelNote)}</p>
 </div></section>
