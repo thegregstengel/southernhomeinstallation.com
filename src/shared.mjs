@@ -191,10 +191,14 @@ ${tags.join('\n')}
 }
 
 // Contact form markup.
-// The mailto action is a placeholder that works without a server. Replace it
-// with a real form handler before launch.
+// Production root builds post to /quote.php on Namecheap; subpath previews
+// (such as GitHub Pages) fall back to mailto: so no server is required.
 export function contactForm({ button = 'Send request' } = {}) {
-  return `<form class="form" action="mailto:${biz.email}" method="post" enctype="text/plain">
+  const formAttrs = BASE
+    ? `action="mailto:${biz.email}" method="post" enctype="text/plain"`
+    : `action="/quote.php" method="post"`;
+  return `<form class="form" ${formAttrs}>
+<div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
 <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>

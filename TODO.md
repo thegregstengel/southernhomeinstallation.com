@@ -6,11 +6,10 @@ launches. Check off each item as you complete it.
 ## Decide first
 
 - [x] Choose a design concept to build into the full site. (Chosen: Noir.)
-- [ ] Choose where to host the new site. The new site is static files, so it
-      runs on the current Namecheap hosting or on any static host. Keep the
-      domain and email where they are.
-- [ ] Choose a form handler for quote requests, such as a small PHP script on
-      Namecheap or a hosted form service.
+- [x] Choose where to host the new site. (Deploying static site + `quote.php` to
+      the existing Namecheap LiteSpeed hosting.)
+- [x] Choose a form handler for quote requests. (Hardened `quote.php` with
+      honeypot spam protection on Namecheap, redirecting to `/thank-you/`.)
 - [ ] Decide whether to keep separate About, Portfolio, and Contact pages. The
       site folds that content into the home page.
 
@@ -57,7 +56,7 @@ site is weeks away.
 
 ## Before the new site launches
 
-- [ ] Redirect every old URL to its new URL with a 301 redirect:
+- [x] Redirect every old URL to its new URL with a 301 redirect (in `.htaccess`):
 
   | Old URL | New URL |
   | --- | --- |
@@ -71,7 +70,7 @@ site is weeks away.
   | `/portfolio.php` | `/#work` or a new Portfolio page |
   | `/contact.php` | `/#contact` or a new Contact page |
 
-- [ ] Replace the placeholder `mailto:` form action with the form handler,
+- [x] Replace the placeholder `mailto:` form action with the form handler,
       and add spam protection.
 - [x] Remove the preview `noindex` tag and the concept switcher bar from the
       default build. (Use `NOINDEX=1 npm run build` for staging previews.)
@@ -79,8 +78,8 @@ site is weeks away.
       structure.
 - [x] Add `robots.txt` and `sitemap.xml`.
 - [x] Add a 404 page.
-- [ ] Add a privacy policy, because the form collects personal details.
-- [ ] Turn on compression and long cache lifetimes for fonts, images, and CSS.
+- [x] Add a privacy policy, because the form collects personal details.
+- [x] Turn on compression and long cache lifetimes for fonts, images, and CSS.
 - [ ] Validate the structured data with the Rich Results Test.
 - [x] Remove the concepts that were not chosen, along with their fonts.
 

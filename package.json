@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "node build.mjs --serve",
-    "images": "scripts/images.sh"
+    "images": "scripts/images.sh",
+    "deploy:dry": "npm run build && python3 scripts/deploy.py --dry-run",
+    "deploy": "npm run build && python3 scripts/deploy.py"
   },
   "engines": {
     "node": ">=20"

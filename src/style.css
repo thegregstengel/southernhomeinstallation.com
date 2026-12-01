@@ -207,6 +207,7 @@ figcaption { margin-top: 0.85rem; color: var(--soft); font-size: 0.85rem; }
 .nap a { text-decoration: none; overflow-wrap: anywhere; }
 .nap a:hover { color: var(--brass); }
 .form { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.75rem); border: 1px solid var(--line); background: var(--panel); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .field-wide { grid-column: 1 / -1; }
 .field label { display: block; margin-bottom: 0.5rem; color: var(--soft); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
 .field input, .field select, .field textarea {
@@ -235,6 +236,9 @@ figcaption { margin-top: 0.85rem; color: var(--soft); font-size: 0.85rem; }
 .foot-nap span { margin-inline: 0.6em; opacity: 0.35; }
 .foot-nap a { text-decoration: none; }
 .foot-copy { margin: 0; color: var(--soft); font-size: 0.8rem; }
+.foot-copy span { margin-inline: 0.5em; opacity: 0.35; }
+.foot-copy a { text-decoration: none; }
+.foot-copy a:hover { color: var(--brass); }
 
 /* Inner pages */
 .hero-inner { display: grid; grid-template-columns: 1fr 1fr; min-height: min(44rem, 82vh); border-bottom: 1px solid var(--line); }
@@ -288,10 +292,17 @@ details p { max-width: 40rem; margin: 0; padding-bottom: 1.5rem; color: var(--so
 .related-links a::after { content: "\2192"; color: var(--brass); font: 400 1rem var(--sans); }
 .related-links a:hover { color: var(--brass); }
 
-/* 404 page */
+/* 404, thank-you, and legal pages */
 .notfound { text-align: center; }
 .notfound h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
 .notfound-links { max-width: 32rem; margin: 3.5rem auto 0; text-align: left; }
+.legal-body { max-width: 46rem; }
+.legal-body h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+.legal-body .lede { margin: 1.25rem 0 2.5rem; font-size: 0.92rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.legal-body h2 { margin: 2.25rem 0 0.75rem; font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
+.legal-body p { color: var(--soft); }
+.legal-body a { color: var(--text); text-decoration-color: var(--brass); text-underline-offset: 0.25em; }
+.legal-body a:hover { color: var(--brass); }
 
 /* Bodoni's display cut has hairlines too fine for screens. A lower optical
    size keeps hyphens and thin strokes legible. This rule comes after every

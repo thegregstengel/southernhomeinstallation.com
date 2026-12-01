@@ -45,7 +45,7 @@ ${lockup()}
 <p class="foot-line">Sub-Zero, Wolf &amp; Cove Certified | JennAir Certified. Installing all major appliance brands across Tampa Bay and Florida.</p>
 ${footerLinks()}
 <p class="foot-nap">${biz.city}, ${biz.region} ${biz.zip} <span>|</span> ${telLink()} <span>|</span> <a href="mailto:${biz.email}">${biz.email}</a></p>
-<p class="foot-copy">&copy; ${YEAR} ${esc(biz.name)}. All rights reserved.</p>
+<p class="foot-copy">&copy; ${YEAR} ${esc(biz.name)}. All rights reserved. <span>|</span> <a href="${urlPath('/privacy-policy/')}">Privacy policy</a></p>
 </div></footer>`;
 }
 
@@ -159,6 +159,59 @@ ${header({ hasContact: false })}
 <ul class="related-links notfound-links">
 ${pages.map((p) => `<li><a href="${href(p.slug)}">${p.kind === 'category' ? `${p.category} installation` : `Appliance installation in ${p.city}`}</a></li>`).join('\n')}
 </ul>
+</div></section>
+</main>
+${footer()}
+${foot()}`;
+}
+
+export function renderThankYou() {
+  const page = {
+    kind: 'notfound',
+    title: `Request received | ${biz.name}`,
+    description: `Thank you for requesting an appliance installation quote from ${biz.name}.`,
+  };
+  return `${head({ page, noindex: true })}
+${header({ hasContact: false })}
+<main id="main">
+<section class="sec notfound"><div class="wrap">
+<p class="eyebrow">Request received</p>
+<h1>Thank you for reaching out</h1>
+<p class="lede">We received your quote request and will follow up with pricing and available dates. If your project is time-sensitive, call us directly during business hours (${esc(biz.hours)}).</p>
+<p class="actions"><a class="btn" href="${urlPath('/')}">Back to home</a> <a class="btn btn-ghost" href="tel:${biz.tel}">Call ${biz.phone}</a></p>
+</div></section>
+</main>
+${footer()}
+${foot()}`;
+}
+
+export function renderPrivacy() {
+  const page = {
+    slug: 'privacy-policy',
+    path: '/privacy-policy/',
+    kind: 'legal',
+    title: `Privacy Policy | ${biz.name}`,
+    description: `How ${biz.name} handles contact details submitted through our quote request form.`,
+  };
+  return `${head({ page })}
+${header({ hasContact: false })}
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>
+<li><a href="${urlPath('/')}">Home</a></li>
+<li aria-current="page">Privacy policy</li>
+</ol></nav>
+<section class="sec legal"><div class="wrap legal-body">
+<p class="eyebrow">Privacy policy</p>
+<h1>Your information stays with our team</h1>
+<p class="lede">Last updated: November 2026</p>
+<h2>What we collect</h2>
+<p>When you submit a quote request on this website, we collect only the details you provide: your name, phone number, email address, appliance category, and project notes.</p>
+<h2>How we use it</h2>
+<p>We use your contact details solely to respond to your inquiry, prepare an installation quote, and schedule your service. We do not sell, rent, or share your personal information with third-party marketers.</p>
+<h2>Cookies and tracking</h2>
+<p>This website does not set advertising cookies or run third-party tracking scripts.</p>
+<h2>Questions or deletion requests</h2>
+<p>To update or delete information you have sent us, email <a href="mailto:${biz.email}">${biz.email}</a> or call ${telLink()}.</p>
 </div></section>
 </main>
 ${footer()}
