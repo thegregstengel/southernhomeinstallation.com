@@ -168,12 +168,17 @@ figcaption { margin-top: 0.85rem; color: var(--soft); font-size: 0.85rem; }
 .reviews { background: var(--panel); }
 .reviews-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .reviews-head .sec-head { margin-bottom: 0; }
+.reviews-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem; }
+.reviews-score { margin: 0; color: var(--soft); font-size: 0.88rem; }
+.reviews-score strong { color: var(--text); font-weight: 600; }
+.reviews-score .stars { display: inline; margin: 0 0.45em 0 0; font-size: 0.82rem; letter-spacing: 0.14em; }
 .reviews-link { padding-bottom: 0.35rem; border-bottom: 1px solid var(--brass); color: var(--text); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.18em; text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
 .reviews-link::after { content: "\2192"; display: inline-block; margin-left: 0.6em; color: var(--brass); transition: transform 0.2s; }
 .reviews-link:hover { color: var(--brass); }
 .reviews-link:hover::after { transform: translateX(0.3em); }
-.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-.review-grid li { display: flex; }
+.review-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.review-grid li { display: flex; grid-column: span 2; }
+.review-grid li:nth-child(-n + 2) { grid-column: span 3; }
 .review-card { display: flex; flex-direction: column; width: 100%; padding: clamp(1.75rem, 2.75vw, 2.5rem); background: var(--bg); }
 .stars { margin: 0 0 1.25rem; color: var(--brass); font-size: 0.92rem; line-height: 1; letter-spacing: 0.22em; }
 .review-card blockquote { margin: 0 0 1.75rem; color: var(--text); font-size: 0.96rem; line-height: 1.75; }
@@ -301,6 +306,8 @@ h1, h2, h3, summary, .panel-name, .stats dd, .steps li::before, .city-flow, .rel
   .nav { gap: 1.5rem; }
   .trust-grid, .card-grid, .steps { grid-template-columns: repeat(2, 1fr); }
   .review-grid { grid-template-columns: 1fr; }
+  .review-grid li, .review-grid li:nth-child(-n + 2) { grid-column: auto; }
+  .reviews-meta { align-items: flex-start; }
   .steps { row-gap: 2.5rem; }
   .faq-grid, .related-grid { grid-template-columns: 1fr; }
   .faq-grid .sec-head, .related-grid .sec-head { margin-bottom: 1rem; }

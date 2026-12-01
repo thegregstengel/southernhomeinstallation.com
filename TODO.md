@@ -16,10 +16,10 @@ launches. Check off each item as you complete it.
 
 ## Confirm with the owner
 
-- [ ] Phone number. (727) 777-8888 looks like a placeholder.
-- [ ] Business hours. The live site's structured data says Saturday 9 AM to
-      4 PM, and the contact page says Saturday closed. This site uses Monday
-      to Friday, 8 AM to 6 PM.
+- [x] Phone number. Confirmed `(727) 777-8888` on Google Business Profile.
+- [ ] Business hours. Google Business Profile lists Monday to Friday, 7:30 AM to
+      6 PM; this site currently uses Monday to Friday, 8 AM to 6 PM. Confirm which
+      opening time to match everywhere.
 - [ ] Confirm how each manufacturer allows factory certification claims to be
       worded for Sub-Zero, Wolf, Cove, and JennAir.
 - [ ] "Licensed and insured." Get the license number so the site can show it.
@@ -101,7 +101,7 @@ ranking than any design choice.
       website, Google, Yelp, Houzz, Nextdoor, and the Better Business Bureau.
 - [ ] Ask recent customers for Google reviews, and make it a habit after
       every installation.
-- [x] Show real reviews on the site. (Added the 3 archived 5-star Google reviews
+- [x] Show real reviews on the site. (Added all 5 five-star Google reviews
       statically in `src/content.mjs`; add new ones as more arrive.)
 - [ ] Ask Sub-Zero, Wolf, and Cove dealers and showrooms in Tampa Bay to list
       the business as an installer, and ask for a link.

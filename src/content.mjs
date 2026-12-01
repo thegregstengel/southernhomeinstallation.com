@@ -127,8 +127,25 @@ export const cities = [
 export const travelNote =
   'We travel anywhere in Florida, including frequent installations in Sarasota. On-site quotes and installations more than 30 miles from Clearwater include a mileage charge.';
 
-// Real 5-star Google reviews (archived from Google Business Profile).
+// Real 5-star Google reviews (5.0 rating across 5 reviews on Google Business Profile).
 export const reviews = [
+  {
+    author: 'Bryan Kynkor',
+    rating: 5,
+    date: 'March 2026',
+    paras: [
+      'We had our Wolf gas range installed by Southern Home Installation, and the experience was outstanding. The team was punctual, professional, and extremely knowledgeable. They handled the installation with great care and made sure everything was perfectly level, properly connected, and working flawlessly before they left.',
+      'They also took the time to answer my questions and made sure I was comfortable with the setup. It\u2019s clear they take pride in their work and customer service. I highly recommend Southern Home Installation to anyone needing appliance installation.',
+    ],
+  },
+  {
+    author: 'Greg Disbrow',
+    rating: 5,
+    date: 'August 2026',
+    paras: [
+      'Brett was amazing! We bought appliances for our new construction home from a "certified" Sub Zero, Wolf, and Bosch appliance store. The installation from the retailer was atrocious. Southern Installation reinstalled everything and made our dream kitchen PERFECT!! We are customers for life.',
+    ],
+  },
   {
     author: 'Carly Farrell',
     rating: 5,
@@ -138,12 +155,11 @@ export const reviews = [
     ],
   },
   {
-    author: 'Bryan Kynkor',
+    author: 'William Capps',
     rating: 5,
-    date: 'March 2026',
+    date: 'August 2026',
     paras: [
-      'We had our Wolf gas range installed by Southern Home Installation, and the experience was outstanding. The team was punctual, professional, and extremely knowledgeable. They handled the installation with great care and made sure everything was perfectly level, properly connected, and working flawlessly before they left.',
-      'They also took the time to answer my questions and made sure I was comfortable with the setup. It\u2019s clear they take pride in their work and customer service. I highly recommend Southern Home Installation to anyone needing appliance installation.',
+      'We have used Southern Home Installations several times for our clients\u2019s homes and our very own. Very professional team. Efficient, precise, and clean. Will continue to use them again and again.',
     ],
   },
   {

@@ -95,7 +95,10 @@ export function reviewList(items, { heading = 'What our customers say', eyebrow 
   return `<section class="sec reviews" id="reviews"><div class="wrap">
 <div class="reviews-head">
 ${sectionHead({ eyebrow, title: heading })}
+<div class="reviews-meta">
+<p class="reviews-score"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>5.0</strong> across ${items.length} Google reviews</p>
 <a class="reviews-link" href="${biz.googleReviewsUrl}" target="_blank" rel="noopener">Read on Google</a>
+</div>
 </div>
 <ul class="review-grid">
 ${items
