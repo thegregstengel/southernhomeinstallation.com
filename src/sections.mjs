@@ -90,6 +90,30 @@ ${items.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></d
 </div></section>`;
 }
 
+export function reviewList(items, { heading = 'What our customers say', eyebrow = 'Client reviews' } = {}) {
+  const stars = (n) => '&#9733;'.repeat(n);
+  return `<section class="sec reviews" id="reviews"><div class="wrap">
+<div class="reviews-head">
+${sectionHead({ eyebrow, title: heading })}
+<a class="reviews-link" href="${biz.googleReviewsUrl}" target="_blank" rel="noopener">Read on Google</a>
+</div>
+<ul class="review-grid">
+${items
+  .map(
+    (r) => `<li><figure class="review-card">
+<p class="stars" aria-label="${r.rating} out of 5 stars">${stars(r.rating)}</p>
+<blockquote>${r.paras.map((p) => `<p>${esc(p)}</p>`).join('')}</blockquote>
+<figcaption>
+<cite>${esc(r.author)}</cite>
+<span>Google review &middot; ${esc(r.date)}</span>
+</figcaption>
+</figure></li>`,
+  )
+  .join('\n')}
+</ul>
+</div></section>`;
+}
+
 // Cross-links at the end of an inner page: where we work, plus sibling pages.
 export function related(page) {
   const categoryPages = pages.filter((p) => p.kind === 'category' && p.slug !== page.slug);

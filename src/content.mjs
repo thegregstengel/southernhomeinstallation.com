@@ -15,6 +15,8 @@ export const biz = {
   geo: { lat: 27.9659, lng: -82.8001 },
   hours: 'Monday to Friday, 8 AM to 6 PM',
   hoursShort: 'Mon to Fri, 8 AM to 6 PM',
+  googlePlaceId: 'ChIJQ-Xbt7flwogR2mgLwhht5XA',
+  googleReviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJQ-Xbt7flwogR2mgLwhht5XA',
 };
 
 // Every photo is a 3:4 portrait, 1200 x 1600 at the largest size.
@@ -124,6 +126,35 @@ export const cities = [
 
 export const travelNote =
   'We travel anywhere in Florida, including frequent installations in Sarasota. On-site quotes and installations more than 30 miles from Clearwater include a mileage charge.';
+
+// Real 5-star Google reviews (archived from Google Business Profile).
+export const reviews = [
+  {
+    author: 'Carly Farrell',
+    rating: 5,
+    date: 'March 2026',
+    paras: [
+      'Brett and Randy installed our new home appliances and we couldn\u2019t be happier with their service. Both colleagues were prompt, knowledgeable, and took care of all needs of the installations start to finish making it a seamless experience. We truly appreciate their genuine nature and expertise. Thank you!',
+    ],
+  },
+  {
+    author: 'Bryan Kynkor',
+    rating: 5,
+    date: 'March 2026',
+    paras: [
+      'We had our Wolf gas range installed by Southern Home Installation, and the experience was outstanding. The team was punctual, professional, and extremely knowledgeable. They handled the installation with great care and made sure everything was perfectly level, properly connected, and working flawlessly before they left.',
+      'They also took the time to answer my questions and made sure I was comfortable with the setup. It\u2019s clear they take pride in their work and customer service. I highly recommend Southern Home Installation to anyone needing appliance installation.',
+    ],
+  },
+  {
+    author: 'Courtney Gossen',
+    rating: 5,
+    date: 'March 2026',
+    paras: [
+      'This install crew was wonderful! They took so much care with our installation and really knew what they were doing. I would highly recommend Southern Home Installation.',
+    ],
+  },
+];
 
 export const homeFaq = [
   {

@@ -1,9 +1,9 @@
 // Noir templates: dark showroom, brass accents, and a high-contrast serif
 // that echoes the SH monogram.
 
-import { biz, photos, stats, trust, categories, process, homeGallery, homeFaq, cities, pages, travelNote } from './content.mjs';
+import { biz, photos, stats, trust, categories, process, homeGallery, reviews, homeFaq, cities, pages, travelNote } from './content.mjs';
 import { head, foot, pic, logo, lockup, esc, nb, href, urlPath, contactForm } from './shared.mjs';
-import { sectionHead, breadcrumb, steps, shots, faq, nap, footerLinks, innerSections, telLink } from './sections.mjs';
+import { sectionHead, breadcrumb, steps, shots, reviewList, faq, nap, footerLinks, innerSections, telLink } from './sections.mjs';
 
 const PANEL_SIZES = '(min-width: 47rem) 34vw, 80vw';
 const INNER_SIZES = '(min-width: 900px) 50vw, 100vw';
@@ -93,6 +93,8 @@ ${sectionHead({ eyebrow: 'Why us', title: 'A family business, held to a factory 
 ${trust.map((t) => `<div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div>`).join('\n')}
 </div>
 </div></section>
+
+${reviewList(reviews)}
 
 ${faq(homeFaq, { heading: 'Questions we hear often' })}
 

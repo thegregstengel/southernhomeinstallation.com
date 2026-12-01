@@ -6,3 +6,10 @@ dist/
 source-photos/
 
 node_modules/
+
+# Local secrets (such as FTP credentials). Never commit.
+.env
+.env.*
+
+# Full FTP backup of the existing live PHP site (55 MB, contains API keys and logs).
+legacy-site/

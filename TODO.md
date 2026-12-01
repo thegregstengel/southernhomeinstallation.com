@@ -101,7 +101,8 @@ ranking than any design choice.
       website, Google, Yelp, Houzz, Nextdoor, and the Better Business Bureau.
 - [ ] Ask recent customers for Google reviews, and make it a habit after
       every installation.
-- [ ] Show real reviews on the site after there are enough of them.
+- [x] Show real reviews on the site. (Added the 3 archived 5-star Google reviews
+      statically in `src/content.mjs`; add new ones as more arrive.)
 - [ ] Ask Sub-Zero, Wolf, and Cove dealers and showrooms in Tampa Bay to list
       the business as an installer, and ask for a link.
 
